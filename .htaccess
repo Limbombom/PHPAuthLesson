@@ -1,0 +1,14 @@
+Options -Indexes
+
+RewriteRule (^|/)\. - [F,L]
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+RewriteEngine On
+
+RewriteCond %{DOCUMENT_ROOT}/public/$1 -f
+RewriteRule ^(.+)$ public/$1 [L]
+
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^ public/index.php [QSA,L]
