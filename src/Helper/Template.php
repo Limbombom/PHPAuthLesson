@@ -22,6 +22,6 @@ final class Template
         ob_start();
         require $path;
 
-        return (string) ob_get_clean();
+        return (string)ob_get_clean();
     }
 }

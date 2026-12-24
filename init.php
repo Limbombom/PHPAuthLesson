@@ -16,4 +16,5 @@ session_set_cookie_params([
     'samesite' => 'Lax',
     'secure' => false,
 ]);
+
 session_start();

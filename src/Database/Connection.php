@@ -20,12 +20,12 @@ final class Connection
         $user = Env::get('DB_USER') ?: '';
         $password = Env::get('DB_PASSWORD') ?: '';
 
-        if($host === '' || $port == '' || $dbName == '' || $user == ''){
+        if ($host === '' || $port == '' || $dbName == '' || $user == '') {
             throw new \RuntimeException('DB fields in .env is required');
         }
 
         //TODO перенести кодирову в класс конфига, возможно внедрить поддерку чего то кроме MySQL
-        $connectionCred="mysql:host={$host};port={$port};dbname={$dbName};charset=utf8mb4";
+        $connectionCred = "mysql:host={$host};port={$port};dbname={$dbName};charset=utf8mb4";
 
         $this->pdo = new PDO($connectionCred, $user, $password, [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
@@ -36,7 +36,7 @@ final class Connection
 
     public function getPDO(): PDO
     {
-       return $this->pdo;
+        return $this->pdo;
     }
 
     public function fetchOne(string $sql, array $params = []): ?array
@@ -59,6 +59,6 @@ final class Connection
 
     public function lastInsertId(): string
     {
-        return (string) $this->pdo->lastInsertId();
+        return (string)$this->pdo->lastInsertId();
     }
 }

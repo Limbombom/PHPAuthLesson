@@ -14,19 +14,20 @@ final class UserRepository
     {}
 
     public function create(
-        string $login,
-        string $email,
-        string $passwordHash,
+        string  $login,
+        string  $email,
+        string  $passwordHash,
         ?string $firstName,
         ?string $secondName,
-    ): User {
+    ): User
+    {
         $this->connection->execute(
             'INSERT INTO users (LOGIN, EMAIL, HASH, FIRST_NAME, SECOND_NAME)
          VALUES (?, ?, ?, ?, ?)',
             [$login, $email, $passwordHash, $firstName, $secondName]
         );
 
-        $user = $this->findById((int) $this->connection->lastInsertId());
+        $user = $this->findById((int)$this->connection->lastInsertId());
 
         if ($user === null) {
             throw new \RuntimeException('Failed to load created user');
@@ -43,7 +44,7 @@ final class UserRepository
             [$id]
         );
 
-        if(is_null($row)){
+        if (is_null($row)) {
             return null;
         }
 
@@ -58,7 +59,7 @@ final class UserRepository
             [$login]
         );
 
-        if(is_null($row)){
+        if (is_null($row)) {
             return null;
         }
 
@@ -73,7 +74,7 @@ final class UserRepository
             [$email]
         );
 
-        if(is_null($row)){
+        if (is_null($row)) {
             return null;
         }
 

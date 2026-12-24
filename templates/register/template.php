@@ -8,11 +8,11 @@
 <h1>Регистрация</h1>
 <?php if (!empty($arParams['errors'])): ?>
     <div class="errors">
-    <ul>
-        <?php foreach ($arParams['errors'] as $error): ?>
-            <li><?= htmlspecialchars((string) $error, ENT_QUOTES, 'UTF-8') ?></li>
-        <?php endforeach; ?>
-    </ul>
+        <ul>
+            <?php foreach ($arParams['errors'] as $error): ?>
+                <li><?= htmlspecialchars((string)$error, ENT_QUOTES, 'UTF-8') ?></li>
+            <?php endforeach; ?>
+        </ul>
     </div>
 <?php endif; ?>
 <form method="post" action="/register">

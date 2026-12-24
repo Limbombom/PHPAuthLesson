@@ -15,11 +15,11 @@ final class AuthService
 
     public function register(array $input): array
     {
-        $login = trim((string) ($input['login'] ?? ''));
-        $email = trim((string) ($input['email'] ?? ''));
-        $firstName = trim((string) ($input['first_name'] ?? ''));
-        $secondName = trim((string) ($input['second_name'] ?? ''));
-        $password = (string) ($input['password'] ?? '');
+        $login = trim((string)($input['login'] ?? ''));
+        $email = trim((string)($input['email'] ?? ''));
+        $firstName = trim((string)($input['first_name'] ?? ''));
+        $secondName = trim((string)($input['second_name'] ?? ''));
+        $password = (string)($input['password'] ?? '');
 
         $errors = [];
 

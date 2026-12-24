@@ -13,7 +13,7 @@ use AskonaLesson\Helper\Template,
 final class AuthController
 {
     public function __construct(
-        private readonly Template $template,
+        private readonly Template    $template,
         private readonly AuthService $authService,
     ) {}
 
