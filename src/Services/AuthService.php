@@ -3,9 +3,7 @@ declare(strict_types=1);
 
 namespace AskonaLesson\Services;
 
-use AskonaLesson\Dto\User;
 use AskonaLesson\Repositories\UserRepository;
-use PDOException;
 
 final class AuthService
 {
