@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace AskonaLesson\Helper;
+namespace AskonaLesson\Database;
 
-use PDO;
 use AskonaLesson\Env;
+use PDO;
 
 final class Database
 {
