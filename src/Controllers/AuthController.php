@@ -1,0 +1,93 @@
+<?php
+declare(strict_types=1);
+
+namespace AskonaLesson\Controllers;
+
+use AskonaLesson\Helper\Template,
+    AskonaLesson\Http\Request,
+    AskonaLesson\Http\Response,
+    AskonaLesson\Security\Csrf,
+    AskonaLesson\Services\AuthService;
+
+
+final class AuthController
+{
+    public function __construct(
+        private readonly Template $template,
+        private readonly AuthService $authService,
+    ) {}
+
+    public function registerForm(Request $request): Response
+    {
+        return Response::html(
+            $this->template->render('register', [
+                'csrfToken' => Csrf::getToken(),
+            ])
+        );
+    }
+
+    public function registerAction(Request $request): Response
+    {
+        if (!Csrf::validate($request->input('csrf_token'))) {
+            return Response::html('<h1>403 Forbidden</h1>', 403);
+        }
+
+        $result = $this->authService->register($this->registrationInput($request));
+
+        if ($result['user'] === null) {
+            return Response::html(
+                $this->template->render('register', [
+                    'csrfToken' => Csrf::getToken(),
+                    'errors' => $result['errors'],
+                ]),
+                $result['status']
+            );
+        }
+
+        $_SESSION['user_id'] = $result['user']->id;
+
+        return Response::html('<h1>Регистрация успешна</h1>', 201);
+    }
+
+    public function registerJson(Request $request): Response
+    {
+        $token = $request->header('x-csrf-token') ?? $request->input('csrf_token');
+
+        if (!Csrf::validate($token)) {
+            return Response::json([
+                'error' => ['code' => 'csrf_failed', 'message' => 'Invalid CSRF token'],
+            ], 403);
+        }
+
+        $result = $this->authService->register($this->registrationInput($request));
+
+        if ($result['user'] === null) {
+            $isConflict = $result['status'] === 409;
+
+            return Response::json([
+                'error' => [
+                    'code' => $isConflict ? 'conflict' : 'validation_failed',
+                    'message' => $isConflict ? 'User already exists' : 'Validation failed',
+                    'errors' => $result['errors'],
+                ],
+            ], $result['status']);
+        }
+
+        $_SESSION['user_id'] = $result['user']->id;
+
+        return Response::json([
+            'data' => ['user' => $result['user']->toArray()],
+        ], 201);
+    }
+
+    private function registrationInput(Request $request): array
+    {
+        return [
+            'login' => $request->input('login'),
+            'email' => $request->input('email'),
+            'password' => $request->input('password'),
+            'first_name' => $request->input('first_name'),
+            'second_name' => $request->input('second_name'),
+        ];
+    }
+}

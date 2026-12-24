@@ -6,7 +6,7 @@ namespace AskonaLesson\Database;
 use AskonaLesson\Env;
 use PDO;
 
-final class Database
+final class Connection
 {
     private PDO $pdo;
 
@@ -37,5 +37,28 @@ final class Database
     public function getPDO(): PDO
     {
        return $this->pdo;
+    }
+
+    public function fetchOne(string $sql, array $params = []): ?array
+    {
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($params);
+
+        $row = $stmt->fetch();
+
+        return $row === false ? null : $row;
+    }
+
+    public function execute(string $sql, array $params = []): int
+    {
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($params);
+
+        return $stmt->rowCount();
+    }
+
+    public function lastInsertId(): string
+    {
+        return (string) $this->pdo->lastInsertId();
     }
 }
