@@ -11,13 +11,13 @@ final class Router
     /**
      * @var array<string, array<string, array{
      *     handler: callable(Request): Response,
-     *     middleware: MiddlewareInterface[]
+     *     middleware: list<MiddlewareInterface>
      * }>>
      */
     private array $routes = [];
 
     /**
-     * @param MiddlewareInterface[] $middleware
+     * @param list<MiddlewareInterface> $middleware
      */
     public function get(string $path, callable $callback, array $middleware = []): void
     {
@@ -25,7 +25,7 @@ final class Router
     }
 
     /**
-     * @param MiddlewareInterface[] $middleware
+     * @param list<MiddlewareInterface> $middleware
      */
     public function post(string $path, callable $callback, array $middleware = []): void
     {
@@ -33,7 +33,7 @@ final class Router
     }
 
     /**
-     * @param MiddlewareInterface[] $middleware
+     * @param list<MiddlewareInterface> $middleware
      */
     public function patch(string $path, callable $callback, array $middleware = []): void
     {
@@ -98,7 +98,7 @@ final class Router
 
     /**
      * @param callable(Request): Response $handler
-     * @param MiddlewareInterface[] $middleware
+     * @param list<MiddlewareInterface> $middleware
      */
     private function run(callable $handler, array $middleware, Request $request): Response
     {
