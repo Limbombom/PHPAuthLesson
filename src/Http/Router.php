@@ -3,33 +3,52 @@ declare(strict_types=1);
 
 namespace AskonaLesson\Http;
 
+use AskonaLesson\Middleware\MiddlewareInterface;
 use JsonException;
 
 final class Router
 {
     /**
-     * @var array<string, array<string, callable(Request): Response>>
+     * @var array<string, array<string, array{
+     *     handler: callable(Request): Response,
+     *     middleware: MiddlewareInterface[]
+     * }>>
      */
     private array $routes = [];
 
-    public function get(string $path, callable $callback): void
+    /**
+     * @param MiddlewareInterface[] $middleware
+     */
+    public function get(string $path, callable $callback, array $middleware = []): void
     {
-        $this->add('GET', $path, $callback);
+        $this->add('GET', $path, $callback, $middleware);
     }
 
-    public function post(string $path, callable $callback): void
+    /**
+     * @param MiddlewareInterface[] $middleware
+     */
+    public function post(string $path, callable $callback, array $middleware = []): void
     {
-        $this->add('POST', $path, $callback);
+        $this->add('POST', $path, $callback, $middleware);
     }
 
-    public function patch(string $path, callable $callback): void
+    /**
+     * @param MiddlewareInterface[] $middleware
+     */
+    public function patch(string $path, callable $callback, array $middleware = []): void
     {
-        $this->add('PATCH', $path, $callback);
+        $this->add('PATCH', $path, $callback, $middleware);
     }
 
-    public function add(string $method, string $path, callable $callback): void
+    /**
+     * @param list<MiddlewareInterface> $middleware
+     */
+    public function add(string $method, string $path, callable $callback, array $middleware = []): void
     {
-        $this->routes[$method][$path] = $callback;
+        $this->routes[$method][$path] = [
+            'handler' => $callback,
+            'middleware' => $middleware,
+        ];
     }
 
     /**
@@ -37,13 +56,14 @@ final class Router
      */
     public function route(Request $request): Response
     {
-        $handler = $this->routes[$request->method][$request->path] ?? null;
+        $route = $this->routes[$request->method][$request->path] ?? null;
 
-        if ($handler !== null) {
-            return $handler($request);
+        if ($route !== null) {
+            return $this->run($route['handler'], $route['middleware'], $request);
         }
 
         $allowed = [];
+
         foreach ($this->routes as $method => $paths) {
             if (isset($paths[$request->path])) {
                 $allowed[] = $method;
@@ -74,6 +94,22 @@ final class Router
             ],
             404
         );
+    }
 
+    /**
+     * @param callable(Request): Response $handler
+     * @param MiddlewareInterface[] $middleware
+     */
+    private function run(callable $handler, array $middleware, Request $request): Response
+    {
+        foreach ($middleware as $item) {
+            $response = $item->handle($request);
+
+            if ($response !== null) {
+                return $response;
+            }
+        }
+
+        return $handler($request);
     }
 }

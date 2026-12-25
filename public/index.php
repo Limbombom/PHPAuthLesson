@@ -7,6 +7,7 @@ use AskonaLesson\Helper\Template;
 use AskonaLesson\Http\Request;
 use AskonaLesson\Http\Response;
 use AskonaLesson\Http\Router;
+use AskonaLesson\Middleware\CsrfMiddleware;
 use AskonaLesson\Repositories\UserRepository;
 use AskonaLesson\Security\Csrf;
 use AskonaLesson\Services\AuthService;
@@ -22,9 +23,20 @@ $authController = new AuthController($template, $authService);
 
 $router = new Router();
 
+//HTML routes
 $router->get('/register', [$authController, 'registerForm']);
 $router->post('/register', [$authController, 'registerAction']);
-$router->post('/api/register', [$authController, 'registerJson']);
+
+//JSON API routes
+$csrfMiddleware = new CsrfMiddleware();
+
+$router->post('/api/register', [$authController, 'registerJson'], [
+    $csrfMiddleware,
+]);
+
+$router->post('/api/login', [$authController, 'loginJson'], [
+    $csrfMiddleware,
+]);
 
 $router->get('/api/csrf', function (Request $request): Response {
     return Response::json([

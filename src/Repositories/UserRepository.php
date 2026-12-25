@@ -36,6 +36,15 @@ final class UserRepository
         return $user;
     }
 
+    public function getHashByLogin(string $login): ?array
+    {
+        return $this->connection->fetchOne(
+            'SELECT ID, HASH
+            FROM users WHERE LOGIN = ?',
+            [$login]
+        );
+    }
+
     public function findById(int $id): ?User
     {
         $row = $this->connection->fetchOne(

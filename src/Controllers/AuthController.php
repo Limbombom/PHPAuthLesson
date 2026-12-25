@@ -51,13 +51,6 @@ final class AuthController
 
     public function registerJson(Request $request): Response
     {
-        $token = $request->header('x-csrf-token') ?? $request->input('csrf_token');
-
-        if (!Csrf::validate($token)) {
-            return Response::json([
-                'error' => ['code' => 'csrf_failed', 'message' => 'Invalid CSRF token'],
-            ], 403);
-        }
 
         $result = $this->authService->register($this->registrationInput($request));
 
@@ -78,6 +71,34 @@ final class AuthController
         return Response::json([
             'data' => ['user' => $result['user']->toArray()],
         ], 201);
+    }
+
+    public function loginJson(Request $request): Response
+    {
+
+        $result = $this->authService->authorize(
+            $request->input('login'),
+            $request->input('password')
+        );
+
+        if ($result['user'] === null) {
+            $isInvalidCredentials = $result['status'] === 401;
+
+            return Response::json([
+                'error' => [
+                    'code' => $isInvalidCredentials ? 'invalid_credentials' : 'validation_failed',
+                    'message' => $isInvalidCredentials ? 'Invalid login or password' : 'Validation failed',
+                    'errors' => $result['errors'],
+                ],
+            ], $result['status']);
+        }
+
+        session_regenerate_id(true);
+        $_SESSION['user_id'] = $result['user']->id;
+
+        return Response::json([
+            'data' => ['user' => $result['user']->toArray()],
+        ], 200);
     }
 
     private function registrationInput(Request $request): array
