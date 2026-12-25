@@ -101,6 +101,24 @@ final class AuthController
         ], 200);
     }
 
+    public function meJson(Request $request): Response
+    {
+        $userId = (int) ($_SESSION['user_id'] ?? 0);
+        $user = $this->authService->getUserById($userId);
+
+        if ($user === null) {
+            unset($_SESSION['user_id']);
+
+            return Response::json([
+                'error' => ['code' => 'unauthorized', 'message' => 'Unauthorized'],
+            ], 401);
+        }
+
+        return Response::json([
+            'data' => ['user' => $user->toArray()],
+        ], 200);
+    }
+
     private function registrationInput(Request $request): array
     {
         return [

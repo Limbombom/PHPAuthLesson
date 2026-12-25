@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace AskonaLesson\Services;
 
+use AskonaLesson\Dto\User;
 use AskonaLesson\Repositories\UserRepository;
 use AskonaLesson\Validation\UserValidator;
 
@@ -12,6 +13,11 @@ final class AuthService
         private readonly UserRepository $users,
     )
     {
+    }
+
+    public function getUserById(int $id): ?User
+    {
+        return $this->users->findById($id);
     }
 
     public function register(array $input): array
@@ -79,7 +85,7 @@ final class AuthService
             return ['user' => null, 'errors' => ['Invalid login or password'], 'status' => 401];
         }
 
-        $user = $this->users->findById((int)$auth['ID']);
+        $user = $this->getUserById((int)$auth['ID']);
 
         return ['user' => $user, 'errors' => [], 'status' => $user ? 200 : 401];
     }
