@@ -4,39 +4,33 @@ declare(strict_types=1);
 namespace AskonaLesson\Services;
 
 use AskonaLesson\Repositories\UserRepository;
+use AskonaLesson\Validation\UserValidator;
 
 final class AuthService
 {
     public function __construct(
         private readonly UserRepository $users,
-    ) {}
+    ){}
 
     public function register(array $input): array
     {
-        $login = trim((string)($input['login'] ?? ''));
-        $email = trim((string)($input['email'] ?? ''));
-        $firstName = trim((string)($input['first_name'] ?? ''));
-        $secondName = trim((string)($input['second_name'] ?? ''));
-        $password = (string)($input['password'] ?? '');
 
-        $errors = [];
-
-        if (empty($login)) {
-            $errors[] = 'login is required';
-        }
-        if (empty($email)) {
-            $errors[] = 'email is required';
-        }
-        if (empty($password)) {
-            $errors[] = 'password is required';
-        }
+        $errors = [
+            ...UserValidator::validateLogin($input['login'] ?? null),
+            ...UserValidator::validateEmail($input['email'] ?? null),
+            ...UserValidator::validateString($input['first_name'] ?? null, 'First name'),
+            ...UserValidator::validateString($input['second_name'] ?? null, 'Second name'),
+            ...UserValidator::validatePassword($input['password'] ?? null),
+        ];
 
         if ($errors !== []) {
             return ['user' => null, 'errors' => $errors, 'status' => 422];
         }
 
-        $login = strtolower($login);
-        $email = strtolower($email);
+        $login = strtolower(trim((string)($input['login'] ?? '')));
+        $email = strtolower(trim((string)($input['email'] ?? '')));
+        $firstName = trim((string)($input['first_name'] ?? ''));
+        $secondName = trim((string)($input['second_name'] ?? ''));
 
         if ($this->users->existsByLogin($login)) {
             $errors[] = "Login {$login} is taken";
@@ -49,6 +43,8 @@ final class AuthService
             return ['user' => null, 'errors' => $errors, 'status' => 409];
         }
 
+
+        $password = (string)($input['password'] ?? '');
         $hash = password_hash($password, PASSWORD_DEFAULT);
 
         $user = $this->users->create($login, $email, $hash, $firstName, $secondName);

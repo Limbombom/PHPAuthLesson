@@ -1,0 +1,285 @@
+{
+  "info": {
+    "_postman_id": "e9df014c-01c4-4952-83cf-44b2a2013f36",
+    "name": "Askona auth lesson",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "37120233"
+  },
+  "item": [
+    {
+      "name": "CSRF",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "pm.collectionVariables.set('csrf', json.data.csrfToken);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{siteUrl}}/api/csrf",
+          "host": [
+            "{{siteUrl}}"
+          ],
+          "path": [
+            "api",
+            "csrf"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{siteUrl}}/api/csrf",
+              "host": [
+                "{{siteUrl}}"
+              ],
+              "path": [
+                "api",
+                "csrf"
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": null,
+          "cookie": [],
+          "body": "{\r\n    \"data\": {\r\n        \"csrfToken\": \"12b99c932dcb870cf054a86975459f4760a505e506b2d5ca604c1caa97fef69f\"\r\n    }\r\n}"
+        }
+      ]
+    },
+    {
+      "name": "register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"login\": \"test122\",\r\n  \"email\": \"test@test2.test\",\r\n  \"password\": \"Password1!\",\r\n  \"first_name\": \"Иван\",\r\n  \"second_name\": \"Иванов\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{siteUrl}}/api/register",
+          "host": [
+            "{{siteUrl}}"
+          ],
+          "path": [
+            "api",
+            "register"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "allowed method error",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{siteUrl}}/api/register",
+              "host": [
+                "{{siteUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": null,
+          "cookie": [],
+          "body": "{\r\n    \"error\": {\r\n        \"code\": \"method_not_allowed\",\r\n        \"message\": \"Method not allowed\"\r\n    }\r\n}"
+        },
+        {
+          "name": "csrf error",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "url": {
+              "raw": "{{siteUrl}}/api/rergster",
+              "host": [
+                "{{siteUrl}}"
+              ],
+              "path": [
+                "api",
+                "rergster"
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": null,
+          "cookie": [],
+          "body": ""
+        },
+        {
+          "name": "validation error",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "url": {
+              "raw": "{{siteUrl}}/api/register",
+              "host": [
+                "{{siteUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": null,
+          "cookie": [],
+          "body": ""
+        },
+        {
+          "name": "exist user error",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"login\": \"test1\",\r\n  \"email\": \"test@test.test\",\r\n  \"password\": \"Password1!\",\r\n  \"first_name\": \"Иван\",\r\n  \"second_name\": \"Иванов\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{siteUrl}}/api/register",
+              "host": [
+                "{{siteUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": null,
+          "cookie": [],
+          "body": "{\r\n    \"error\": {\r\n        \"code\": \"conflict\",\r\n        \"message\": \"User already exists\",\r\n        \"errors\": [\r\n            \"Login test1 is taken\",\r\n            \"Email test@test.test is taken\"\r\n        ]\r\n    }\r\n}"
+        },
+        {
+          "name": "success",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-Token",
+                "value": "{{csrf}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"login\": \"test122\",\r\n  \"email\": \"test@test2.test\",\r\n  \"password\": \"Password1!\",\r\n  \"first_name\": \"Иван\",\r\n  \"second_name\": \"Иванов\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{siteUrl}}/api/register",
+              "host": [
+                "{{siteUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": null,
+          "cookie": [],
+          "body": "{\r\n    \"data\": {\r\n        \"user\": {\r\n            \"ID\": 3,\r\n            \"LOGIN\": \"test122\",\r\n            \"EMAIL\": \"test@test2.test\",\r\n            \"FIRST_NAME\": \"Иван\",\r\n            \"SECOND_NAME\": \"Иванов\",\r\n            \"DATE_CREATE\": \"2026-12-25 19:58:26\"\r\n        }\r\n    }\r\n}"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "siteUrl",
+      "value": ""
+    },
+    {
+      "key": "csrf",
+      "value": ""
+    }
+  ]
+}
