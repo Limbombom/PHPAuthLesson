@@ -10,7 +10,9 @@ final class AuthService
 {
     public function __construct(
         private readonly UserRepository $users,
-    ){}
+    )
+    {
+    }
 
     public function register(array $input): array
     {
@@ -50,6 +52,36 @@ final class AuthService
         $user = $this->users->create($login, $email, $hash, $firstName, $secondName);
 
         return ['user' => $user, 'errors' => [], 'status' => 201];
+    }
+
+    public function authorize(mixed $login, mixed $password): array
+    {
+        if (!is_string($login) || trim($login) === '') {
+            return [
+                'user' => null,
+                'errors' => ['Login is required'],
+                'status' => 422,
+            ];
+        }
+
+        if (!is_string($password) || trim($password) === '') {
+            return [
+                'user' => null,
+                'errors' => ['Password is required'],
+                'status' => 422,
+            ];
+        }
+
+        $login = mb_strtolower(trim($login), 'UTF-8');
+        $auth = $this->users->getHashByLogin($login);
+
+        if ($auth === null || !password_verify($password, $auth['HASH'])) {
+            return ['user' => null, 'errors' => ['Invalid login or password'], 'status' => 401];
+        }
+
+        $user = $this->users->findById((int)$auth['ID']);
+
+        return ['user' => $user, 'errors' => [], 'status' => $user ? 200 : 401];
     }
 
 }
