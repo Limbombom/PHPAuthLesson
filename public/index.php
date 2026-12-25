@@ -51,6 +51,10 @@ $router->post('/api/login', [$authController, 'loginJson'], [
 $router->post('/api/logout', [$authController, 'logoutJson'], [
     $csrfMiddleware,
 ]);
+$router->patch('/api/me/password', [$authController, 'changePasswordJson'], [
+    $csrfMiddleware,
+    $authMiddleware,
+]);
 
 $request = Request::createFromGlobals();
 $router->route($request)->send();

@@ -103,7 +103,7 @@ final class AuthController
 
     public function meJson(Request $request): Response
     {
-        $userId = (int) ($_SESSION['user_id'] ?? 0);
+        $userId = (int)($_SESSION['user_id'] ?? 0);
         $user = $this->authService->getUserById($userId);
 
         if ($user === null) {
@@ -140,6 +140,33 @@ final class AuthController
         session_destroy();
 
         return Response::json(['data' => ['message' => 'Logged out']], 200);
+    }
+
+    public function changePasswordJson(Request $request): Response
+    {
+        $result = $this->authService->changePassword(
+            (int)($_SESSION['user_id'] ?? 0),
+            $request->input('current_password'),
+            $request->input('new_password')
+        );
+
+        if ($result['status'] !== 200) {
+            $isUnauthorized = $result['status'] === 401;
+
+            return Response::json([
+                'error' => [
+                    'code' => $isUnauthorized ? 'unauthorized' : 'validation_failed',
+                    'message' => $isUnauthorized ? 'Unauthorized' : 'Validation failed',
+                    'errors' => $result['errors'],
+                ],
+            ], $result['status']);
+        }
+
+        session_regenerate_id(true);
+
+        return Response::json([
+            'data' => ['message' => 'Password changed'],
+        ], 200);
     }
 
     private function registrationInput(Request $request): array
