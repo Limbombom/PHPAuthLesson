@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace AskonaLesson\Helper;
+namespace AskonaLesson\Database;
 
-use PDO;
 use AskonaLesson\Env;
+use PDO;
 
-final class Database
+final class Connection
 {
     private PDO $pdo;
 
@@ -20,12 +20,12 @@ final class Database
         $user = Env::get('DB_USER') ?: '';
         $password = Env::get('DB_PASSWORD') ?: '';
 
-        if($host === '' || $port == '' || $dbName == '' || $user == ''){
+        if ($host === '' || $port == '' || $dbName == '' || $user == '') {
             throw new \RuntimeException('DB fields in .env is required');
         }
 
         //TODO перенести кодирову в класс конфига, возможно внедрить поддерку чего то кроме MySQL
-        $connectionCred="mysql:host={$host};port={$port};dbname={$dbName};charset=utf8mb4";
+        $connectionCred = "mysql:host={$host};port={$port};dbname={$dbName};charset=utf8mb4";
 
         $this->pdo = new PDO($connectionCred, $user, $password, [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
@@ -36,6 +36,29 @@ final class Database
 
     public function getPDO(): PDO
     {
-       return $this->pdo;
+        return $this->pdo;
+    }
+
+    public function fetchOne(string $sql, array $params = []): ?array
+    {
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($params);
+
+        $row = $stmt->fetch();
+
+        return $row === false ? null : $row;
+    }
+
+    public function execute(string $sql, array $params = []): int
+    {
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($params);
+
+        return $stmt->rowCount();
+    }
+
+    public function lastInsertId(): string
+    {
+        return (string)$this->pdo->lastInsertId();
     }
 }

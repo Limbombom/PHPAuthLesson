@@ -3,12 +3,12 @@
 declare(strict_types=1);
 
 use AskonaLesson\Autoloader;
-use AskonaLesson\Helper\Database;
+use AskonaLesson\Database\Connection;
 
 require __DIR__ . '/src/Autoloader.php';
 Autoloader::register();
 
-$pdo = (new Database())->getPDO();
+$pdo = (new Connection())->getPDO();
 
 $userMigrationFile = __DIR__ . '/migrations/create_table_user.sql';
 

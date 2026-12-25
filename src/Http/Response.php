@@ -13,7 +13,6 @@ final class Response
 
     public static function json(mixed $data, int $status = 200, array $headers = []): self
     {
-
         $body = json_encode(
             $data,
             JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR
@@ -25,6 +24,18 @@ final class Response
             [
                 ...$headers,
                 'Content-Type' => 'application/json; charset=utf-8',
+            ],
+        );
+    }
+
+    public static function html(string $html, int $status = 200, array $headers = []): self
+    {
+        return new self(
+            $html,
+            $status,
+            [
+                ...$headers,
+                'Content-Type' => 'text/html; charset=utf-8',
             ],
         );
     }

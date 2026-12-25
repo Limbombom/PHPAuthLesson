@@ -8,6 +8,9 @@ final class Request
     private function __construct(
         public readonly string $method,
         public readonly string $path,
+        public readonly array  $query,
+        public readonly array  $body,
+        public readonly array  $headers,
     ){}
 
     public static function createFromGlobals(): self
@@ -24,6 +27,46 @@ final class Request
 
         $path = '/' . trim($path, '/');
 
-        return new self($method, $path);
+        $body = [];
+        $contentType = strtolower($_SERVER['CONTENT_TYPE'] ?? '');
+
+        if (str_contains($contentType, 'application/json')) {
+            $content = file_get_contents('php://input');
+            if (!empty($content)) {
+                $contentArray = json_decode($content, true);
+                if (is_array($contentArray)) {
+                    $body = $contentArray;
+                }
+            }
+        } else {
+            $body = $_POST;
+        }
+
+        $headers = [];
+        foreach ($_SERVER as $key => $value) {
+            if (str_starts_with($key, 'HTTP_')) {
+                $name = strtolower(str_replace('_', '-', substr($key, 5)));
+                $headers[$name] = (string)$value;
+            }
+        }
+
+        if (isset($_SERVER['CONTENT_TYPE'])) {
+            $headers['content-type'] = (string)$_SERVER['CONTENT_TYPE'];
+        }
+        if (isset($_SERVER['CONTENT_LENGTH'])) {
+            $headers['content-length'] = (string)$_SERVER['CONTENT_LENGTH'];
+        }
+
+        return new self($method, $path, $_GET, $body, $headers);
+    }
+
+    public function input(string $key, mixed $default = null): mixed
+    {
+        return $this->body[$key] ?? $this->query[$key] ?? $default;
+    }
+
+    public function header(string $name, ?string $default = null): ?string
+    {
+        return $this->headers[strtolower($name)] ?? $default;
     }
 }
