@@ -48,7 +48,9 @@ $router->post('/api/register', [$authController, 'registerJson'], [
 $router->post('/api/login', [$authController, 'loginJson'], [
     $csrfMiddleware,
 ]);
-
+$router->post('/api/logout', [$authController, 'logoutJson'], [
+    $csrfMiddleware,
+]);
 
 $request = Request::createFromGlobals();
 $router->route($request)->send();
