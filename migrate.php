@@ -10,11 +10,17 @@ Autoloader::register();
 
 $pdo = (new Connection())->getPDO();
 
-$userMigrationFile = __DIR__ . '/migrations/create_table_user.sql';
+$migrationFiles = [
+    __DIR__ . '/migrations/create_table_user.sql',
+    __DIR__ . '/migrations/create_table_rate_limits.sql',
+];
 
-if (!is_file($userMigrationFile)) {
-    throw new RuntimeException('User migration not found');
+foreach ($migrationFiles as $migrationFile) {
+    if (!is_file($migrationFile)) {
+        throw new RuntimeException("Migration not found: {$migrationFile}");
+    }
+
+    $pdo->exec(file_get_contents($migrationFile));
 }
 
-$pdo->exec(file_get_contents($userMigrationFile));
 echo 'Migration applied';
