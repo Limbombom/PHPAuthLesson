@@ -11,7 +11,7 @@ final readonly class User
         public string  $email,
         public ?string $firstName,
         public ?string $secondName,
-        public string  $date_create,
+        public string  $dateCreate,
     ){}
 
     public static function fromRow(array $row): self
@@ -29,12 +29,12 @@ final readonly class User
     public function toArray(): array
     {
         return [
-            'ID' => $this->id,
-            'LOGIN' => $this->login,
-            'EMAIL' => $this->email,
-            'FIRST_NAME' => $this->firstName,
-            'SECOND_NAME' => $this->secondName,
-            'DATE_CREATE' => $this->date_create,
+            'id' => $this->id,
+            'login' => $this->login,
+            'email' => $this->email,
+            'first_name' => $this->firstName,
+            'second_name' => $this->secondName,
+            'date_create' => $this->dateCreate,
         ];
     }
 }

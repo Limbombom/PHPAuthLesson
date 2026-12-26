@@ -36,6 +36,15 @@ final class UserRepository
         return $user;
     }
 
+    public function getHashById(int $id): ?array
+    {
+        return $this->connection->fetchOne(
+            'SELECT ID, HASH
+            FROM users WHERE ID = ?',
+            [$id]
+        );
+    }
+
     public function getHashByLogin(string $login): ?array
     {
         return $this->connection->fetchOne(
@@ -43,6 +52,14 @@ final class UserRepository
             FROM users WHERE LOGIN = ?',
             [$login]
         );
+    }
+
+    public function updateHash(int $id, string $hash): bool
+    {
+        return $this->connection->execute(
+                'UPDATE users SET HASH = ? WHERE ID = ?',
+                [$hash, $id]
+            ) > 0;
     }
 
     public function findById(int $id): ?User
@@ -98,5 +115,22 @@ final class UserRepository
     public function existsByEmail(string $email): bool
     {
         return $this->findByEmail($email) !== null;
+    }
+
+    public function updateProfile(
+        int $id,
+        string $login,
+        string $email,
+        ?string $firstName,
+        ?string $secondName,
+    ): ?User {
+        $this->connection->execute(
+            'UPDATE users
+         SET LOGIN = ?, EMAIL = ?, FIRST_NAME = ?, SECOND_NAME = ?
+         WHERE ID = ?',
+            [$login, $email, $firstName, $secondName, $id]
+        );
+
+        return $this->findById($id);
     }
 }

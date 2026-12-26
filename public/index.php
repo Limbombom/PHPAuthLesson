@@ -8,6 +8,7 @@ use AskonaLesson\Http\Request;
 use AskonaLesson\Http\Response;
 use AskonaLesson\Http\Router;
 use AskonaLesson\Middleware\CsrfMiddleware;
+use AskonaLesson\Middleware\AuthMiddleware;
 use AskonaLesson\Repositories\UserRepository;
 use AskonaLesson\Security\Csrf;
 use AskonaLesson\Services\AuthService;
@@ -29,6 +30,16 @@ $router->post('/register', [$authController, 'registerAction']);
 
 //JSON API routes
 $csrfMiddleware = new CsrfMiddleware();
+$authMiddleware = new AuthMiddleware();
+
+$router->get('/api/csrf', function (Request $request): Response {
+    return Response::json([
+        'data' => ['csrfToken' => Csrf::getToken()],
+    ]);
+});
+$router->get('/api/me', [$authController, 'meJson'], [
+    $authMiddleware,
+]);
 
 $router->post('/api/register', [$authController, 'registerJson'], [
     $csrfMiddleware,
@@ -37,12 +48,17 @@ $router->post('/api/register', [$authController, 'registerJson'], [
 $router->post('/api/login', [$authController, 'loginJson'], [
     $csrfMiddleware,
 ]);
-
-$router->get('/api/csrf', function (Request $request): Response {
-    return Response::json([
-        'data' => ['csrfToken' => Csrf::getToken()],
-    ]);
-});
+$router->post('/api/logout', [$authController, 'logoutJson'], [
+    $csrfMiddleware,
+]);
+$router->patch('/api/me/password', [$authController, 'changePasswordJson'], [
+    $csrfMiddleware,
+    $authMiddleware,
+]);
+$router->patch('/api/me', [$authController, 'updateJson'], [
+    $csrfMiddleware,
+    $authMiddleware,
+]);
 
 $request = Request::createFromGlobals();
 $router->route($request)->send();
