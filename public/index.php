@@ -55,6 +55,10 @@ $router->patch('/api/me/password', [$authController, 'changePasswordJson'], [
     $csrfMiddleware,
     $authMiddleware,
 ]);
+$router->patch('/api/me', [$authController, 'updateJson'], [
+    $csrfMiddleware,
+    $authMiddleware,
+]);
 
 $request = Request::createFromGlobals();
 $router->route($request)->send();

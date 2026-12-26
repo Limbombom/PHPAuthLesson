@@ -116,4 +116,21 @@ final class UserRepository
     {
         return $this->findByEmail($email) !== null;
     }
+
+    public function updateProfile(
+        int $id,
+        string $login,
+        string $email,
+        ?string $firstName,
+        ?string $secondName,
+    ): ?User {
+        $this->connection->execute(
+            'UPDATE users
+         SET LOGIN = ?, EMAIL = ?, FIRST_NAME = ?, SECOND_NAME = ?
+         WHERE ID = ?',
+            [$login, $email, $firstName, $secondName, $id]
+        );
+
+        return $this->findById($id);
+    }
 }

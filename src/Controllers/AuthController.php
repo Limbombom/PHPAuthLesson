@@ -169,6 +169,42 @@ final class AuthController
         ], 200);
     }
 
+    public function updateJson(Request $request): Response
+    {
+        $result = $this->authService->updateProfile(
+            (int) ($_SESSION['user_id'] ?? 0),
+            $request->body
+        );
+
+        if ($result['user'] === null) {
+            $status = $result['status'];
+
+            $code = match ($status) {
+                409 => 'conflict',
+                401 => 'unauthorized',
+                default => 'validation_failed',
+            };
+
+            $message = match ($status) {
+                409 => 'Login or email is already taken',
+                401 => 'Unauthorized',
+                default => 'Validation failed',
+            };
+
+            return Response::json([
+                'error' => [
+                    'code' => $code,
+                    'message' => $message,
+                    'errors' => $result['errors'],
+                ],
+            ], $status);
+        }
+
+        return Response::json([
+            'data' => ['user' => $result['user']->toArray()],
+        ], 200);
+    }
+
     private function registrationInput(Request $request): array
     {
         return [

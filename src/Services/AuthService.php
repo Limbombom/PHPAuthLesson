@@ -35,8 +35,8 @@ final class AuthService
 
         $login = strtolower(trim((string)($input['login'] ?? '')));
         $email = strtolower(trim((string)($input['email'] ?? '')));
-        $firstName = trim((string)($input['first_name'] ?? ''));
-        $secondName = trim((string)($input['second_name'] ?? ''));
+        $firstName = $this->normalizeString($input['first_name'] ?? null);
+        $secondName = $this->normalizeString($input['second_name'] ?? null);
 
         if ($this->users->existsByLogin($login)) {
             $errors[] = "Login {$login} is taken";
@@ -126,4 +126,91 @@ final class AuthService
         return ['user' => $user, 'errors' => [], 'status' => $user ? 200 : 401];
     }
 
+    public function updateProfile(int $userId, array $input): array
+    {
+        $hasField = array_key_exists('login', $input)
+            || array_key_exists('email', $input)
+            || array_key_exists('first_name', $input)
+            || array_key_exists('second_name', $input);
+
+        if (!$hasField) {
+            return ['user' => null, 'errors' => ['No fields to update'], 'status' => 422];
+        }
+
+        $errors = [];
+
+        if (array_key_exists('login', $input)) {
+            $errors = array_merge($errors, UserValidator::validateLogin($input['login']));
+        }
+        if (array_key_exists('email', $input)) {
+            $errors = array_merge($errors, UserValidator::validateEmail($input['email']));
+        }
+        if (array_key_exists('first_name', $input)) {
+            $errors = array_merge($errors, UserValidator::validateString($input['first_name'], 'First name'));
+        }
+        if (array_key_exists('second_name', $input)) {
+            $errors = array_merge($errors, UserValidator::validateString($input['second_name'], 'Second name'));
+        }
+
+        if ($errors !== []) {
+            return ['user' => null, 'errors' => $errors, 'status' => 422];
+        }
+
+        $current = $this->getUserById($userId);
+
+        if ($current === null) {
+            return ['user' => null, 'errors' => ['Unauthorized'], 'status' => 401];
+        }
+
+        $login = array_key_exists('login', $input)
+            ? mb_strtolower($this->normalizeString($input['login']) ?? '')
+            : $current->login;
+
+        $email = array_key_exists('email', $input)
+            ? strtolower($this->normalizeString($input['email']) ?? '')
+            : $current->email;
+
+        $firstName = array_key_exists('first_name', $input)
+            ? $this->normalizeString($input['first_name'])
+            : $current->firstName;
+
+        $secondName = array_key_exists('second_name', $input)
+            ? $this->normalizeString($input['second_name'])
+            : $current->secondName;
+
+        $conflicts = [];
+
+        $existingLogin = $this->users->findByLogin($login);
+        if ($existingLogin !== null && $existingLogin->id !== $userId) {
+            $conflicts[] = 'Login is already taken';
+        }
+
+        $existingEmail = $this->users->findByEmail($email);
+        if ($existingEmail !== null && $existingEmail->id !== $userId) {
+            $conflicts[] = 'Email is already registered';
+        }
+
+        if ($conflicts !== []) {
+            return ['user' => null, 'errors' => $conflicts, 'status' => 409];
+        }
+
+        $user = $this->users->updateProfile($userId, $login, $email, $firstName, $secondName);
+
+        if ($user === null) {
+            return ['user' => null, 'errors' => ['Unauthorized'], 'status' => 401];
+        }
+
+        return ['user' => $user, 'errors' => [], 'status' => 200];
+    }
+
+    private function normalizeString(mixed $value): ?string
+    {
+        if (!is_string($value)) {
+            return null;
+        }
+
+        $value = trim($value);
+
+        return $value === '' ? null : $value;
+    }
 }
