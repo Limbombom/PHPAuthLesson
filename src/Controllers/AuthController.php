@@ -26,6 +26,33 @@ final class AuthController
         );
     }
 
+    public function accountForm(Request $request): Response
+    {
+        $userId = (int)($_SESSION['user_id'] ?? 0);
+        $user = $userId > 0 ? $this->authService->getUserById($userId) : null;
+
+        if ($userId > 0 && $user === null) {
+            unset($_SESSION['user_id']);
+        }
+
+        $csrfToken = Csrf::getToken();
+
+        if ($user === null) {
+            return Response::html(
+                $this->template->render('login', [
+                    'csrfToken' => $csrfToken,
+                ])
+            );
+        }
+
+        return Response::html(
+            $this->template->render('profile', [
+                'csrfToken' => $csrfToken,
+                'user' => $user->toArray(),
+            ])
+        );
+    }
+
     public function registerJson(Request $request): Response
     {
 
