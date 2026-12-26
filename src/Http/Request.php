@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace AskonaLesson\Http;
 
+use JsonException;
+
 final class Request
 {
     private function __construct(
@@ -11,6 +13,7 @@ final class Request
         public readonly array  $query,
         public readonly array  $body,
         public readonly array  $headers,
+        public readonly bool   $invalidJson,
     ){}
 
     public static function createFromGlobals(): self
@@ -28,14 +31,23 @@ final class Request
         $path = '/' . trim($path, '/');
 
         $body = [];
+        $invalidJson = false;
         $contentType = strtolower($_SERVER['CONTENT_TYPE'] ?? '');
 
         if (str_contains($contentType, 'application/json')) {
             $content = file_get_contents('php://input');
-            if (!empty($content)) {
-                $contentArray = json_decode($content, true);
-                if (is_array($contentArray)) {
-                    $body = $contentArray;
+
+            if ($content !== false && trim($content) !== '') {
+                try {
+                    $contentArray = json_decode($content, true, 512, JSON_THROW_ON_ERROR);
+
+                    if (is_array($contentArray)) {
+                        $body = $contentArray;
+                    } else {
+                        $invalidJson = true;
+                    }
+                } catch (JsonException) {
+                    $invalidJson = true;
                 }
             }
         } else {
@@ -57,7 +69,7 @@ final class Request
             $headers['content-length'] = (string)$_SERVER['CONTENT_LENGTH'];
         }
 
-        return new self($method, $path, $_GET, $body, $headers);
+        return new self($method, $path, $_GET, $body, $headers, $invalidJson);
     }
 
     public function ip(): string

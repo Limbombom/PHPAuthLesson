@@ -44,7 +44,16 @@ final class Response
     {
         http_response_code($this->status);
 
-        foreach ($this->headers as $name => $value) {
+        $defaultHeaders = [
+            'X-Content-Type-Options' => 'nosniff',
+            'X-Frame-Options' => 'DENY',
+            'Referrer-Policy' => 'strict-origin-when-cross-origin',
+            'Content-Security-Policy' => "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'",
+            'Permissions-Policy' => 'camera=(), microphone=(), geolocation=()',
+            'Cache-Control' => 'no-store',
+        ];
+
+        foreach ([...$defaultHeaders, ...$this->headers] as $name => $value) {
             header("$name: $value");
         }
 
