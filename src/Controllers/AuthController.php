@@ -26,29 +26,6 @@ final class AuthController
         );
     }
 
-    public function registerAction(Request $request): Response
-    {
-        if (!Csrf::validate($request->input('csrf_token'))) {
-            return Response::html('<h1>403 Forbidden</h1>', 403);
-        }
-
-        $result = $this->authService->register($this->registrationInput($request));
-
-        if ($result['user'] === null) {
-            return Response::html(
-                $this->template->render('register', [
-                    'csrfToken' => Csrf::getToken(),
-                    'errors' => $result['errors'],
-                ]),
-                $result['status']
-            );
-        }
-
-        $_SESSION['user_id'] = $result['user']->id;
-
-        return Response::html('<h1>Регистрация успешна</h1>', 201);
-    }
-
     public function registerJson(Request $request): Response
     {
 
