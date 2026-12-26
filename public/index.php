@@ -3,12 +3,16 @@ declare(strict_types=1);
 
 use AskonaLesson\Controllers\AuthController;
 use AskonaLesson\Database\Connection;
+use AskonaLesson\Env;
 use AskonaLesson\Helper\Template;
 use AskonaLesson\Http\Request;
 use AskonaLesson\Http\Response;
 use AskonaLesson\Http\Router;
 use AskonaLesson\Middleware\CsrfMiddleware;
 use AskonaLesson\Middleware\AuthMiddleware;
+use AskonaLesson\Middleware\DdosRateLimitMiddleware;
+use AskonaLesson\Middleware\LoginRateLimitMiddleware;
+use AskonaLesson\Repositories\RateLimitRepository;
 use AskonaLesson\Repositories\UserRepository;
 use AskonaLesson\Security\Csrf;
 use AskonaLesson\Services\AuthService;
@@ -18,48 +22,80 @@ require_once dirname(__DIR__) . '/init.php';
 $connection = new Connection();
 $userRepository = new UserRepository($connection);
 $authService = new AuthService($userRepository);
+$rateLimitRepository = new RateLimitRepository($connection);
 
 $template = new Template(TEMPLATES_PATH);
 $authController = new AuthController($template, $authService);
 
 $router = new Router();
 
-//HTML routes
-$router->get('/register', [$authController, 'registerForm']);
-$router->post('/register', [$authController, 'registerAction']);
+$ddosMaxRequests = (int) Env::get('RATE_LIMIT_DDOS_LIMIT', '100');
+$ddosIntervalSeconds = (int) Env::get('RATE_LIMIT_DDOS_INTERVAL', '60');
+$loginMaxAttempts = (int) Env::get('RATE_LIMIT_LOGIN_LIMIT', '5');
+$loginIntervalSeconds = (int) Env::get('RATE_LIMIT_LOGIN_INTERVAL', '900');
 
-//JSON API routes
+if ($ddosMaxRequests < 1 || $ddosIntervalSeconds < 1 || $loginMaxAttempts < 1 || $loginIntervalSeconds < 1) {
+    throw new RuntimeException('Rate limit settings must be positive');
+}
+
+$ddosLimit = new DdosRateLimitMiddleware(
+    $rateLimitRepository,
+    $ddosMaxRequests,
+    $ddosIntervalSeconds,
+);
+$loginLimit = new LoginRateLimitMiddleware(
+    $rateLimitRepository,
+    $loginMaxAttempts,
+    $loginIntervalSeconds,
+);
 $csrfMiddleware = new CsrfMiddleware();
 $authMiddleware = new AuthMiddleware();
 
+//HTML routes
+$router->get('/register', [$authController, 'registerForm'], [
+    $ddosLimit,
+]);
+$router->post('/register', [$authController, 'registerAction'], [
+    $ddosLimit,
+]);
+
+//JSON API routes
 $router->get('/api/csrf', function (Request $request): Response {
     return Response::json([
         'data' => ['csrfToken' => Csrf::getToken()],
     ]);
-});
+}, [
+    $ddosLimit,
+]);
 $router->get('/api/me', [$authController, 'meJson'], [
+    $ddosLimit,
     $authMiddleware,
 ]);
 
 $router->post('/api/register', [$authController, 'registerJson'], [
+    $ddosLimit,
     $csrfMiddleware,
 ]);
 
 $router->post('/api/login', [$authController, 'loginJson'], [
+    $ddosLimit,
     $csrfMiddleware,
+    $loginLimit,
 ]);
 $router->post('/api/logout', [$authController, 'logoutJson'], [
+    $ddosLimit,
     $csrfMiddleware,
 ]);
 $router->patch('/api/me/password', [$authController, 'changePasswordJson'], [
+    $ddosLimit,
     $csrfMiddleware,
     $authMiddleware,
 ]);
 $router->patch('/api/me', [$authController, 'updateJson'], [
+    $ddosLimit,
     $csrfMiddleware,
     $authMiddleware,
 ]);
 
 $request = Request::createFromGlobals();
 $router->route($request)->send();
-

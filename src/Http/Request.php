@@ -60,6 +60,11 @@ final class Request
         return new self($method, $path, $_GET, $body, $headers);
     }
 
+    public function ip(): string
+    {
+        return (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+    }
+
     public function input(string $key, mixed $default = null): mixed
     {
         return $this->body[$key] ?? $this->query[$key] ?? $default;
