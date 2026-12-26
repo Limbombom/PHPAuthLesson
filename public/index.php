@@ -53,6 +53,9 @@ try {
     $authMiddleware = new AuthMiddleware();
 
     //HTML routes
+    $router->get('/', [$authController, 'accountForm'], [
+        $ddosLimit,
+    ]);
     $router->get('/register', [$authController, 'registerForm'], [
         $ddosLimit,
     ]);
