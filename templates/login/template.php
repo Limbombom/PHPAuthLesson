@@ -5,6 +5,7 @@
     <meta charset="utf-8">
     <title>Вход</title>
     <script src="/js/login.js" ></script>
+    <link rel="stylesheet" href="/css/forms.css">
 </head>
 <body>
 <h1>Вход</h1>
@@ -26,6 +27,9 @@
             <input type="password" name="password" autocomplete="current-password" required>
         </label>
     </p>
+    <div class="website">
+        <input type="text" name="website" autocomplete="off">
+    </div>
     <button type="submit">Войти</button>
 </form>
 

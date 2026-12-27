@@ -60,6 +60,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     'X-CSRF-Token': profileForm.elements.csrf_token.value
                 },
                 body: JSON.stringify({
+                    website: profileForm.elements.website.value,
                     login: profileForm.elements.login.value,
                     email: profileForm.elements.email.value,
                     first_name: profileForm.elements.first_name.value,
@@ -109,6 +110,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     'X-CSRF-Token': passwordForm.elements.csrf_token.value
                 },
                 body: JSON.stringify({
+                    website: passwordForm.elements.website.value,
                     current_password: passwordForm.elements.current_password.value,
                     new_password: passwordForm.elements.new_password.value
                 })

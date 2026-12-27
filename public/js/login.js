@@ -44,6 +44,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     'X-CSRF-Token': loginForm.elements.csrf_token.value
                 },
                 body: JSON.stringify({
+                    website: loginForm.elements.website.value,
                     login: loginForm.elements.login.value,
                     password: loginForm.elements.password.value
                 })

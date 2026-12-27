@@ -25,6 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
         submitButton.disabled = true;
 
         const body = {
+            website: form.elements.website.value,
             login: document.getElementById('login').value,
             email: document.getElementById('email').value,
             password: document.getElementById('password').value,
