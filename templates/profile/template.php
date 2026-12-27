@@ -7,7 +7,8 @@ $user = $arParams['user'];
 <head>
     <meta charset="utf-8">
     <title>Профиль</title>
-    <script src="/js/profile.js" ></script>
+    <script src="/js/profile.js"></script>
+    <link rel="stylesheet" href="/css/forms.css">
 </head>
 <body>
 <h1>Профиль</h1>
@@ -41,6 +42,9 @@ $user = $arParams['user'];
             <input type="text" name="second_name" value="<?= htmlspecialchars((string)($user['second_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" autocomplete="family-name">
         </label>
     </p>
+    <div class="website">
+        <input type="text" name="website" autocomplete="off">
+    </div>
     <button type="submit">Сохранить</button>
 </form>
 
@@ -64,6 +68,9 @@ $user = $arParams['user'];
             <input type="password" name="new_password" autocomplete="new-password" required>
         </label>
     </p>
+    <div class="website">
+        <input type="text" name="website" autocomplete="off">
+    </div>
     <button type="submit">Сменить пароль</button>
 </form>
 

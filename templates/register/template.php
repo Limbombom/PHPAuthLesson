@@ -3,7 +3,8 @@
 <head>
     <meta charset="utf-8">
     <title>Регистрация</title>
-    <script src="/js/register.js" defer></script>
+    <script src="/js/register.js"></script>
+    <link rel="stylesheet" href="/css/forms.css">
 </head>
 <body>
 <h1>Регистрация</h1>
@@ -45,6 +46,9 @@
             <input type="password" id="password" name="password" autocomplete="new-password" required>
         </label>
     </p>
+    <div class="website">
+        <input type="text" name="website" autocomplete="off">
+    </div>
     <button type="submit" id="register-button">Зарегистрироваться</button>
 </form>
 

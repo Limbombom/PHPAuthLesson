@@ -11,6 +11,7 @@ use AskonaLesson\Http\Router;
 use AskonaLesson\Middleware\CsrfMiddleware;
 use AskonaLesson\Middleware\AuthMiddleware;
 use AskonaLesson\Middleware\DdosRateLimitMiddleware;
+use AskonaLesson\Middleware\HoneypotMiddleware;
 use AskonaLesson\Middleware\LoginRateLimitMiddleware;
 use AskonaLesson\Repositories\RateLimitRepository;
 use AskonaLesson\Repositories\UserRepository;
@@ -51,6 +52,7 @@ try {
     );
     $csrfMiddleware = new CsrfMiddleware();
     $authMiddleware = new AuthMiddleware();
+    $honeypotMiddleware = new HoneypotMiddleware();
 
     //HTML routes
     $router->get('/', [$authController, 'accountForm'], [
@@ -76,12 +78,14 @@ try {
     $router->post('/api/register', [$authController, 'registerJson'], [
         $ddosLimit,
         $csrfMiddleware,
+        $honeypotMiddleware,
     ]);
 
     $router->post('/api/login', [$authController, 'loginJson'], [
         $ddosLimit,
         $csrfMiddleware,
         $loginLimit,
+        $honeypotMiddleware,
     ]);
     $router->post('/api/logout', [$authController, 'logoutJson'], [
         $ddosLimit,
@@ -91,11 +95,13 @@ try {
         $ddosLimit,
         $csrfMiddleware,
         $authMiddleware,
+        $honeypotMiddleware,
     ]);
     $router->patch('/api/me', [$authController, 'updateJson'], [
         $ddosLimit,
         $csrfMiddleware,
         $authMiddleware,
+        $honeypotMiddleware,
     ]);
 
     $request = Request::createFromGlobals();
