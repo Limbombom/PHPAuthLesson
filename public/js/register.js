@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', function () {
             email: document.getElementById('email').value,
             password: document.getElementById('password').value,
             first_name: document.getElementById('first_name').value,
-            second_name: document.getElementById('second_name').value
+            last_name: document.getElementById('last_name').value
         };
 
         try {

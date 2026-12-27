@@ -25,7 +25,7 @@ final class AuthService
             ...UserValidator::validateLogin($input['login'] ?? null),
             ...UserValidator::validateEmail($input['email'] ?? null),
             ...UserValidator::validateString($input['first_name'] ?? null, 'First name'),
-            ...UserValidator::validateString($input['second_name'] ?? null, 'Second name'),
+            ...UserValidator::validateString($input['last_name'] ?? null, 'Last name'),
             ...UserValidator::validatePassword($input['password'] ?? null),
         ];
 
@@ -36,7 +36,7 @@ final class AuthService
         $login = strtolower(trim((string)($input['login'] ?? '')));
         $email = strtolower(trim((string)($input['email'] ?? '')));
         $firstName = $this->normalizeString($input['first_name'] ?? null);
-        $secondName = $this->normalizeString($input['second_name'] ?? null);
+        $lastName = $this->normalizeString($input['last_name'] ?? null);
 
         if ($this->users->existsByLogin($login)) {
             $errors[] = "Login {$login} is taken";
@@ -53,7 +53,7 @@ final class AuthService
         $password = (string)($input['password'] ?? '');
         $hash = password_hash($password, PASSWORD_DEFAULT);
 
-        $user = $this->users->create($login, $email, $hash, $firstName, $secondName);
+        $user = $this->users->create($login, $email, $hash, $firstName, $lastName);
 
         return ['user' => $user, 'errors' => [], 'status' => 201];
     }
@@ -131,7 +131,7 @@ final class AuthService
         $hasField = array_key_exists('login', $input)
             || array_key_exists('email', $input)
             || array_key_exists('first_name', $input)
-            || array_key_exists('second_name', $input);
+            || array_key_exists('last_name', $input);
 
         if (!$hasField) {
             return ['user' => null, 'errors' => ['No fields to update'], 'status' => 422];
@@ -148,8 +148,8 @@ final class AuthService
         if (array_key_exists('first_name', $input)) {
             $errors = array_merge($errors, UserValidator::validateString($input['first_name'], 'First name'));
         }
-        if (array_key_exists('second_name', $input)) {
-            $errors = array_merge($errors, UserValidator::validateString($input['second_name'], 'Second name'));
+        if (array_key_exists('last_name', $input)) {
+            $errors = array_merge($errors, UserValidator::validateString($input['last_name'], 'Last name'));
         }
 
         if ($errors !== []) {
@@ -174,9 +174,9 @@ final class AuthService
             ? $this->normalizeString($input['first_name'])
             : $current->firstName;
 
-        $secondName = array_key_exists('second_name', $input)
-            ? $this->normalizeString($input['second_name'])
-            : $current->secondName;
+        $lastName = array_key_exists('last_name', $input)
+            ? $this->normalizeString($input['last_name'])
+            : $current->lastName;
 
         $conflicts = [];
 
@@ -194,7 +194,7 @@ final class AuthService
             return ['user' => null, 'errors' => $conflicts, 'status' => 409];
         }
 
-        $user = $this->users->updateProfile($userId, $login, $email, $firstName, $secondName);
+        $user = $this->users->updateProfile($userId, $login, $email, $firstName, $lastName);
 
         if ($user === null) {
             return ['user' => null, 'errors' => ['Unauthorized'], 'status' => 401];

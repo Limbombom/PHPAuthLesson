@@ -39,7 +39,7 @@ $user = $arParams['user'];
     </p>
     <p>
         <label>Фамилия<br>
-            <input type="text" name="second_name" value="<?= htmlspecialchars((string)($user['second_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" autocomplete="family-name">
+            <input type="text" name="last_name" value="<?= htmlspecialchars((string)($user['last_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" autocomplete="family-name">
         </label>
     </p>
     <div class="website">
