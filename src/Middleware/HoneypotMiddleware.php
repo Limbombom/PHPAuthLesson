@@ -21,7 +21,7 @@ final class HoneypotMiddleware implements MiddlewareInterface
         }
 
         error_log(
-            'Honeypot triggered: ' . $request->path() . ' from ' . $request->ip()
+            'Honeypot triggered: ' . $request->path . ' from ' . $request->ip()
         );
 
         return Response::json([
