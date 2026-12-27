@@ -10,7 +10,7 @@ final readonly class User
         public string  $login,
         public string  $email,
         public ?string $firstName,
-        public ?string $secondName,
+        public ?string $lastName,
         public string  $dateCreate,
     ){}
 
@@ -21,7 +21,7 @@ final readonly class User
             (string)$row['LOGIN'],
             (string)$row['EMAIL'],
             $row['FIRST_NAME'] ?? null,
-            $row['SECOND_NAME'] ?? null,
+            $row['LAST_NAME'] ?? null,
             (string)$row['DATE_CREATE'],
         );
     }
@@ -33,7 +33,7 @@ final readonly class User
             'login' => $this->login,
             'email' => $this->email,
             'first_name' => $this->firstName,
-            'second_name' => $this->secondName,
+            'last_name' => $this->lastName,
             'date_create' => $this->dateCreate,
         ];
     }

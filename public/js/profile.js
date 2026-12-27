@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     login: profileForm.elements.login.value,
                     email: profileForm.elements.email.value,
                     first_name: profileForm.elements.first_name.value,
-                    second_name: profileForm.elements.second_name.value
+                    last_name: profileForm.elements.last_name.value
                 })
             });
 
@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', function () {
             profileForm.elements.login.value = user.login;
             profileForm.elements.email.value = user.email;
             profileForm.elements.first_name.value = user.first_name || '';
-            profileForm.elements.second_name.value = user.second_name || '';
+            profileForm.elements.last_name.value = user.last_name || '';
 
             profileSuccessBox.textContent = 'Профиль сохранён';
             profileSuccessBox.hidden = false;

@@ -18,13 +18,13 @@ final class UserRepository
         string  $email,
         string  $passwordHash,
         ?string $firstName,
-        ?string $secondName,
+        ?string $lastName,
     ): User
     {
         $this->connection->execute(
-            'INSERT INTO users (LOGIN, EMAIL, HASH, FIRST_NAME, SECOND_NAME)
+            'INSERT INTO users (LOGIN, EMAIL, HASH, FIRST_NAME, LAST_NAME)
          VALUES (?, ?, ?, ?, ?)',
-            [$login, $email, $passwordHash, $firstName, $secondName]
+            [$login, $email, $passwordHash, $firstName, $lastName]
         );
 
         $user = $this->findById((int)$this->connection->lastInsertId());
@@ -65,7 +65,7 @@ final class UserRepository
     public function findById(int $id): ?User
     {
         $row = $this->connection->fetchOne(
-            'SELECT ID, LOGIN, EMAIL, FIRST_NAME, SECOND_NAME, DATE_CREATE
+            'SELECT ID, LOGIN, EMAIL, FIRST_NAME, LAST_NAME, DATE_CREATE
             FROM users WHERE ID = ?',
             [$id]
         );
@@ -80,7 +80,7 @@ final class UserRepository
     public function findByLogin(string $login): ?User
     {
         $row = $this->connection->fetchOne(
-            'SELECT ID, LOGIN, EMAIL, FIRST_NAME, SECOND_NAME, DATE_CREATE
+            'SELECT ID, LOGIN, EMAIL, FIRST_NAME, LAST_NAME, DATE_CREATE
              FROM users WHERE LOGIN = ?',
             [$login]
         );
@@ -95,7 +95,7 @@ final class UserRepository
     public function findByEmail(string $email): ?User
     {
         $row = $this->connection->fetchOne(
-            'SELECT ID, LOGIN, EMAIL, FIRST_NAME, SECOND_NAME, DATE_CREATE
+            'SELECT ID, LOGIN, EMAIL, FIRST_NAME, LAST_NAME, DATE_CREATE
              FROM users WHERE EMAIL = ?',
             [$email]
         );
@@ -122,13 +122,13 @@ final class UserRepository
         string $login,
         string $email,
         ?string $firstName,
-        ?string $secondName,
+        ?string $lastName,
     ): ?User {
         $this->connection->execute(
             'UPDATE users
-         SET LOGIN = ?, EMAIL = ?, FIRST_NAME = ?, SECOND_NAME = ?
+         SET LOGIN = ?, EMAIL = ?, FIRST_NAME = ?, LAST_NAME = ?
          WHERE ID = ?',
-            [$login, $email, $firstName, $secondName, $id]
+            [$login, $email, $firstName, $lastName, $id]
         );
 
         return $this->findById($id);

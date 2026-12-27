@@ -216,7 +216,7 @@ final class AuthController
             'email' => $request->input('email'),
             'password' => $request->input('password'),
             'first_name' => $request->input('first_name'),
-            'second_name' => $request->input('second_name'),
+            'last_name' => $request->input('last_name'),
         ];
     }
 }

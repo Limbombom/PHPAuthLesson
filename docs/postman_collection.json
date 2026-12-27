@@ -79,7 +79,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"login\": \"test\",\r\n  \"email\": \"test@test.test\",\r\n  \"password\": \"Password1!\",\r\n  \"first_name\": \"Иван\",\r\n  \"second_name\": \"Иванов\"\r\n}",
+          "raw": "{\r\n  \"login\": \"test\",\r\n  \"email\": \"test@test.test\",\r\n  \"password\": \"Password1!\",\r\n  \"first_name\": \"Иван\",\r\n  \"last_name\": \"Иванов\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -114,7 +114,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"login\": \"test122\",\r\n    \"email\": \"test@test2.test\",\r\n    \"password\": \"Password1!\",\r\n    \"first_name\": \"Иван\",\r\n    \"second_name\": \"Иванов\"\r\n}",
+              "raw": "{\r\n    \"login\": \"test122\",\r\n    \"email\": \"test@test2.test\",\r\n    \"password\": \"Password1!\",\r\n    \"first_name\": \"Иван\",\r\n    \"last_name\": \"Иванов\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -137,7 +137,7 @@
           "_postman_previewlanguage": "json",
           "header": [],
           "cookie": [],
-          "body": "{\r\n    \"data\": {\r\n        \"user\": {\r\n            \"id\": 8,\r\n            \"login\": \"test\",\r\n            \"email\": \"test@test.test\",\r\n            \"first_name\": \"Иван\",\r\n            \"second_name\": \"Иванов\",\r\n            \"date_create\": \"2026-12-26 00:42:20\"\r\n        }\r\n    }\r\n}"
+          "body": "{\r\n    \"data\": {\r\n        \"user\": {\r\n            \"id\": 8,\r\n            \"login\": \"test\",\r\n            \"email\": \"test@test.test\",\r\n            \"first_name\": \"Иван\",\r\n            \"last_name\": \"Иванов\",\r\n            \"date_create\": \"2026-12-26 00:42:20\"\r\n        }\r\n    }\r\n}"
         },
         {
           "name": "csrf error",
@@ -228,7 +228,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"login\": \"test1\",\r\n    \"email\": \"test@test.test\",\r\n    \"password\": \"Password1!\",\r\n    \"first_name\": \"Иван\",\r\n    \"second_name\": \"Иванов\"\r\n}",
+              "raw": "{\r\n    \"login\": \"test1\",\r\n    \"email\": \"test@test.test\",\r\n    \"password\": \"Password1!\",\r\n    \"first_name\": \"Иван\",\r\n    \"last_name\": \"Иванов\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -269,7 +269,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"login\": \"test\",\n    \"email\": \"test@test.test\",\n    \"password\": \"Password1!\",\n    \"first_name\": \"Иван\",\n    \"second_name\": \"Иванов\",\n    \"website\": \"bot\"\n}",
+              "raw": "{\n    \"login\": \"test\",\n    \"email\": \"test@test.test\",\n    \"password\": \"Password1!\",\n    \"first_name\": \"Иван\",\n    \"last_name\": \"Иванов\",\n    \"website\": \"bot\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -370,7 +370,7 @@
           "_postman_previewlanguage": "json",
           "header": [],
           "cookie": [],
-          "body": "{\r\n    \"data\": {\r\n        \"user\": {\r\n            \"id\": 7,\r\n            \"login\": \"tet\",\r\n            \"email\": \"test@tttt.tt\",\r\n            \"first_name\": \"123\",\r\n            \"second_name\": \"123\",\r\n            \"date_create\": \"2026-12-26 00:39:49\"\r\n        }\r\n    }\r\n}"
+          "body": "{\r\n    \"data\": {\r\n        \"user\": {\r\n            \"id\": 7,\r\n            \"login\": \"tet\",\r\n            \"email\": \"test@tttt.tt\",\r\n            \"first_name\": \"123\",\r\n            \"last_name\": \"123\",\r\n            \"date_create\": \"2026-12-26 00:39:49\"\r\n        }\r\n    }\r\n}"
         },
         {
           "name": "required login/password",
@@ -693,7 +693,7 @@
           "_postman_previewlanguage": "json",
           "header": [],
           "cookie": [],
-          "body": "{\r\n    \"data\": {\r\n        \"user\": {\r\n            \"id\": 3,\r\n            \"login\": \"test122\",\r\n            \"email\": \"test@test2.test\",\r\n            \"first_name\": \"Иван\",\r\n            \"second_name\": \"Иванов\",\r\n            \"date_create\": \"2026-12-25 19:58:26\"\r\n        }\r\n    }\r\n}"
+          "body": "{\r\n    \"data\": {\r\n        \"user\": {\r\n            \"id\": 3,\r\n            \"login\": \"test122\",\r\n            \"email\": \"test@test2.test\",\r\n            \"first_name\": \"Иван\",\r\n            \"last_name\": \"Иванов\",\r\n            \"date_create\": \"2026-12-25 19:58:26\"\r\n        }\r\n    }\r\n}"
         },
         {
           "name": "unauthorized",
@@ -900,7 +900,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"login\": \"UserTest\",\r\n    \"first_name\": \"Пётр\",\r\n    \"second_name\": \"Петров\",\r\n    \"email\": \"newtest@example.com\"\r\n}",
+          "raw": "{\r\n    \"login\": \"UserTest\",\r\n    \"first_name\": \"Пётр\",\r\n    \"last_name\": \"Петров\",\r\n    \"email\": \"newtest@example.com\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -935,7 +935,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"first_name\": \"Пётр\",\r\n    \"second_name\": \"Петров\",\r\n    \"email\": \"new@example.com\"\r\n}",
+              "raw": "{\r\n    \"first_name\": \"Пётр\",\r\n    \"last_name\": \"Петров\",\r\n    \"email\": \"new@example.com\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -958,7 +958,7 @@
           "_postman_previewlanguage": "json",
           "header": [],
           "cookie": [],
-          "body": "{\r\n    \"data\": {\r\n        \"user\": {\r\n            \"id\": 8,\r\n            \"login\": \"test122222\",\r\n            \"email\": \"new@example.com\",\r\n            \"first_name\": \"Пётр\",\r\n            \"second_name\": \"Петров\",\r\n            \"date_create\": \"2026-12-26 00:42:20\"\r\n        }\r\n    }\r\n}"
+          "body": "{\r\n    \"data\": {\r\n        \"user\": {\r\n            \"id\": 8,\r\n            \"login\": \"test122222\",\r\n            \"email\": \"new@example.com\",\r\n            \"first_name\": \"Пётр\",\r\n            \"last_name\": \"Петров\",\r\n            \"date_create\": \"2026-12-26 00:42:20\"\r\n        }\r\n    }\r\n}"
         },
         {
           "name": "validation error",
@@ -1017,7 +1017,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"login\": \"testUser\",\r\n    \"first_name\": \"Пётр\",\r\n    \"second_name\": \"Петров\",\r\n    \"email\": \"new@example.com\"\r\n}",
+              "raw": "{\r\n    \"login\": \"testUser\",\r\n    \"first_name\": \"Пётр\",\r\n    \"last_name\": \"Петров\",\r\n    \"email\": \"new@example.com\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1058,7 +1058,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"login\": \"UserTest\",\n    \"first_name\": \"Пётр\",\n    \"second_name\": \"Петров\",\n    \"email\": \"newtest@example.com\",\n    \"website\": \"bot\"\n}",
+              "raw": "{\n    \"login\": \"UserTest\",\n    \"first_name\": \"Пётр\",\n    \"last_name\": \"Петров\",\n    \"email\": \"newtest@example.com\",\n    \"website\": \"bot\"\n}",
               "options": {
                 "raw": {
                   "language": "json"

@@ -38,7 +38,7 @@
     </p>
     <p>
         <label>Фамилия<br>
-            <input type="text" id="second_name" name="second_name" autocomplete="family-name">
+            <input type="text" id="last_name" name="last_name" autocomplete="family-name">
         </label>
     </p>
     <p>
